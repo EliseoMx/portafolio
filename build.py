@@ -13,6 +13,10 @@ GITHUB = "https://github.com/EliseoMx"
 EMAIL = "mxme980127@outlook.es"
 LINKEDIN = "https://www.linkedin.com/in/mxme980127/"
 
+# Número de cédula profesional. Vacío = no se muestra. La SEP no da una liga por persona: se busca por número.
+CEDULA = ""
+SEP = "https://cedulaprofesional.sep.gob.mx/"
+
 # Cada texto es (español, inglés)
 T = {
     "title": ("Eliseo Madrid, Sr. Data Engineer", "Eliseo Madrid, Sr. Data Engineer"),
@@ -34,7 +38,8 @@ T = {
               "I focus on automating processes, ensuring data quality and making better use of IT resources. I've also led teams."),
     "h_edu": ("Educación", "Education"),
     "degree": ("Ingeniería en Robótica", "B.S. in Robotics Engineering"),
-    "see": ("Ver diploma", "View certificate"),
+    "ced": ("Cédula profesional", "Professional license (Mexico)"), "ced_v": ("Verificar en la SEP", "Verify with SEP"),
+    "docker": ("Todo corre en Docker", "Everything runs in Docker"), "see": ("Ver diploma", "View certificate"),
     "h_lang": ("Idiomas", "Languages"),
     "es": ("Español", "Spanish"), "es_l": ("Nativo", "Native"),
     "en": ("Inglés", "English"), "en_l": ("B2, intermedio alto (EF SET 59/100)", "B2, upper intermediate (EF SET 59/100)"),
@@ -76,11 +81,25 @@ T = {
     "h_contact": ("Contacto", "Contact"),
 }
 
+# Íconos en public/assets/tools: (ícono, nombre)
 MORE = [
-    (("Lenguajes", "Languages"), "Python, PySpark, SQL, Shell"),
-    (("Datos", "Data"), "Apache Spark, Delta Lake, Medallion, Power Automate, DuckDB"),
-    (("Aplicaciones", "Applications"), "Django, FastAPI, Docker, Linux"),
+    (("Lenguajes", "Languages"), [("python", "Python"), ("spark", "PySpark"), ("sql", "SQL"), ("shell", "Shell")]),
+    (("Datos", "Data"), [("spark", "Apache Spark"), ("delta-lake", "Delta Lake"), ("medallion", "Medallion"), ("power-automate", "Power Automate"), ("duckdb", "DuckDB")]),
+    (("Aplicaciones", "Applications"), [("django", "Django"), ("fastapi", "FastAPI"), ("docker", "Docker"), ("linux", "Linux")]),
 ]
+ORCH = [("airflow", "Apache Airflow"), ("control-m", "Control-M"), ("github-actions", "GitHub Actions")]
+
+# Diagrama de cada proyecto, en orden: (ícono, nombre, qué hace)
+STEPS = {
+    "tm": [("rest-api", "JSON", ("coordenadas", "coordinates")), ("fastapi", "FastAPI", ("recibe la petición", "takes the request")),
+           ("openstreetmap", "OpenStreetMap", ("mapa de la zona", "local map")), ("python", "Python", ("dibuja la imagen", "draws the image"))],
+    "tk": [("nginx", "Nginx", ("recibe las visitas", "receives visits")), ("django", "Django", ("tickets, correo y PDF", "tickets, email, PDF")),
+           ("sql-server", "SQL Server", ("guarda los datos", "stores the data"))],
+    "cc": [("rest-api", "REST API", ("Círculo de Crédito", "Círculo de Crédito")), ("python", "Python", ("consulta y convierte", "queries and converts")),
+           ("document", "ReportLab", ("arma el PDF", "builds the PDF"))],
+    "db": [("document", "CSV", ("clientes y pedidos", "customers, orders")), ("duckdb", "DuckDB", ("base de datos local", "local database")),
+           ("dbt", "dbt", ("modelos SQL y pruebas", "SQL models, tests")), ("data-mart", "Data marts", ("listos para analizar", "ready for analysis"))],
+}
 
 JOBS = [
     (("Ene 2024 – hoy", "Jan 2024 – present"), ("experis", "grupo-modelo"), "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
@@ -140,13 +159,17 @@ def page(i):
     pick = lambda v: e(v[i] if isinstance(v, tuple) else v)
     t = {k: e(v[i]) for k, v in T.items()}
     lang, path = ("es", "/es/") if i == 0 else ("en", "/")
-    node = lambda name, small, id="", to="", extra="": (
-        f'<li class="node"{f" id={chr(34)}{id}{chr(34)}" if id else ""}{f" data-to={chr(34)}{to}{chr(34)}" if to else ""}>{name}<small>{small}</small>{extra}</li>')
+    icon = lambda f: f'<img class="ico" src="/assets/tools/{f}.webp" width="96" height="96" alt="">'
+    tools = lambda items: "".join(f'<span class="tool">{icon(f)}{n}</span>' for f, n in items)
+    steps = lambda key, note="": (
+        f'<div class="steps{" boxed" if note else ""}">{note}<ol>' + "".join(f'<li>{icon(f)}<span><strong>{n}</strong><small>{pick(d)}</small></span></li>' for f, n, d in STEPS[key]) + "</ol></div>")
+    node = lambda img, name, small, id="", to="", extra="": (
+        f'<li class="node"{f" id={chr(34)}{id}{chr(34)}" if id else ""}{f" data-to={chr(34)}{to}{chr(34)}" if to else ""}>{icon(img)}<span>{name}</span><small>{small}</small>{extra}</li>')
     stage = lambda name, *nodes: f'<div class="stage"><h3>{name}</h3><ul>{"".join(nodes)}</ul></div>'
     layers = '<div class="layers"><span class="b">Bronze</span><span class="s">Silver</span><span class="g">Gold</span></div>'
-    proj = lambda thumb, name, text, tech, links: (
-        f'<article class="proj"><div class="thumb">{thumb}</div><div><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
-        + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></div></article>")
+    proj = lambda thumb, name, text, diagram, links: (
+        f'<article class="proj"><div class="thumb">{thumb}</div><div><h3>{name}</h3><p>{text}</p><div class="links">'
+        + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + f"</div></div>{diagram}</article>")
     shot = lambda f, alt: f'<img src="/assets/{f}.webp" width="800" height="500" alt="{alt}">'
 
     def graph(alt, nodes, edges):
@@ -176,7 +199,8 @@ def page(i):
         f'<img src="/assets/{img}.webp" width="360" height="{h}" alt=""></span>'
         f'<span><strong>{n}</strong><small>Databricks Academy, {pick(w)}</small><u>{t["verify"]}</u></span></a>'
         for w, n, c, img, h in BADGES)
-    more = "".join(f"<dt>{pick(k)}</dt><dd>{e(v)}</dd>" for k, v in MORE)
+    cedula = f'<div class="links"><a href="{SEP}">{t["ced"]} {e(CEDULA)}: {t["ced_v"]}</a></div>' if CEDULA else ""
+    more = "".join(f"<dt>{pick(k)}</dt><dd>{tools(v)}</dd>" for k, v in MORE)
     other = '<a href="/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/es/" lang="es" hreflang="es">Español</a>'
     person = json.dumps({
         "@context": "https://schema.org", "@type": "Person", "name": "Eliseo Madrid", "jobTitle": "Sr. Data Engineer",
@@ -230,22 +254,22 @@ def page(i):
 <section class="card" id="experience"><h2>{t['h_exp']}</h2>{jobs}</section>
 <section class="card" id="projects"><h2>{t['h_proj']}</h2>
 <div class="grid">
-{proj(shot('territory-thumb', t['tm_alt']), 'Territory Mapping', t['tm'], 'Python, FastAPI, OpenStreetMap', [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
-{proj(shot('tickets', t['tk_alt']), t['tk_n'], t['tk'], 'Django, SQL Server, Docker, Nginx', [(t['live'], 'https://soporte.madridmoreno.com'), (t['code'], GITHUB + '/tickets')])}
-{proj(graph(t['cc_alt'], CC_NODES, CC_EDGES), t['cc_n'], t['cc'], 'Python, ReportLab', [(t['code'], GITHUB + '/api-circulo-de-credito')])}
-{proj(graph(t['db_alt'], DBT_NODES, DBT_EDGES), t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
+{proj(shot('territory-thumb', t['tm_alt']), 'Territory Mapping', t['tm'], steps('tm'), [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
+{proj(shot('tickets', t['tk_alt']), t['tk_n'], t['tk'], steps('tk', '<p class="note">' + icon('docker') + t['docker'] + '</p>'), [(t['live'], 'https://soporte.madridmoreno.com'), (t['code'], GITHUB + '/tickets')])}
+{proj(graph(t['cc_alt'], CC_NODES, CC_EDGES), t['cc_n'], t['cc'], steps('cc'), [(t['code'], GITHUB + '/api-circulo-de-credito')])}
+{proj(graph(t['db_alt'], DBT_NODES, DBT_EDGES), t['db_n'], t['db'], steps('db'), [(t['code'], GITHUB + '/dbt_practica')])}
 </div>
 </section>
-<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021')}<div class="papers">{paper(*AWARD)}</div></section>
+<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021', cedula)}<div class="papers">{paper(*AWARD)}</div></section>
 <section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div><div class="papers">{certs}</div></section>
 <section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>
-{stage(t['st1'], node('REST APIs', t['rest'], to='adf'), node('SQL Server', t['sqls'], to='adf'), node('Oracle', t['oracle'], to='odi'))}
-{stage(t['st2'], node('Azure Data Factory', t['adf'], 'adf', 'dbx'), node('Oracle Data Integrator', 'ETL', 'odi', 'dbt'))}
-{stage(t['st3'], node('Databricks', 'PySpark, Delta Lake', 'dbx', 'mart pbi', layers), node('dbt', t['dbt'], 'dbt', 'mart'))}
-{stage(t['st4'], node('Power BI', t['pbi'], 'pbi'), node('Data marts', t['mart'], 'mart'))}
+{stage(t['st1'], node('rest-api', 'REST APIs', t['rest'], to='adf'), node('sql-server', 'SQL Server', t['sqls'], to='adf'), node('oracle', 'Oracle', t['oracle'], to='odi'))}
+{stage(t['st2'], node('data-factory', 'Azure Data Factory', t['adf'], 'adf', 'dbx'), node('oracle', 'Oracle Data Integrator', 'ETL', 'odi', 'dbt'))}
+{stage(t['st3'], node('databricks', 'Databricks', 'PySpark, Delta Lake', 'dbx', 'mart pbi', layers), node('dbt', 'dbt', t['dbt'], 'dbt', 'mart'))}
+{stage(t['st4'], node('power-bi', 'Power BI', t['pbi'], 'pbi'), node('data-mart', 'Data marts', t['mart'], 'mart'))}
 </div>
-<div class="orch"><span>{t['orch']}</span><strong>Apache Airflow</strong><strong>Control-M</strong><strong>GitHub Actions</strong></div>
+<div class="orch"><span>{t['orch']}</span>{tools(ORCH)}</div>
 <dl class="more">{more}</dl>
 </section>
 </main>
