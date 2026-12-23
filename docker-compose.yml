@@ -1,0 +1,7 @@
+# Página personal: https://madridmoreno.com
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8002:80"   # solo dentro del servidor; Cloudflare Tunnel la publica
+    restart: unless-stopped
