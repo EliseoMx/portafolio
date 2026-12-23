@@ -12,6 +12,12 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
   label();
 
+  // El brillo de cada insignia arranca cuando entra en pantalla
+  const seen = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); }
+  }), { threshold: .6 });
+  document.querySelectorAll('.badge').forEach(b => seen.observe(b));
+
   // Líneas entre herramientas: cada nodo declara a cuáles alimenta en data-to
   const flow = document.querySelector('.flow'), svg = flow.querySelector('svg'), edges = [];
   flow.querySelectorAll('[data-to]').forEach(a => a.dataset.to.split(' ').forEach(id => {

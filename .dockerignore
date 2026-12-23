@@ -1,3 +1,7 @@
 .git
 build.py
 README.md
+cv.py
+publicar.sh
+requirements.txt
+.venv

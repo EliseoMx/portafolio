@@ -7,6 +7,7 @@ from pathlib import Path
 
 SITE = "https://madridmoreno.com"
 GITHUB = "https://github.com/EliseoMx"
+EMAIL = "mxme980127@outlook.es"
 LINKEDIN = "https://www.linkedin.com/in/mxme980127/"
 
 # Cada texto es (español, inglés)
@@ -14,13 +15,27 @@ T = {
     "title": ("Eliseo Madrid, Sr. Data Engineer", "Eliseo Madrid, Sr. Data Engineer"),
     "desc": ("Data Engineer en Jalisco, México. Pipelines de datos con Azure, Databricks, PySpark, dbt y Airflow.",
              "Data Engineer in Jalisco, Mexico. Data pipelines with Azure, Databricks, PySpark, dbt and Airflow."),
-    "n_tools": ("Herramientas", "Tools"), "n_proj": ("Proyectos", "Projects"),
+    "n_tools": ("Aptitudes", "Skills"), "n_proj": ("Proyectos", "Projects"),
     "n_exp": ("Experiencia", "Experience"), "n_cert": ("Certificaciones", "Certifications"),
     "nav": ("Secciones", "Sections"),
     "dark": ("Modo oscuro", "Dark mode"), "light": ("Modo claro", "Light mode"),
-    "lead": ("Soy Sr. Data Engineer en Jalisco, México. Construyo los pipelines que llevan los datos desde su origen hasta el reporte, y trabajo con datos desde 2020.",
-             "I'm a Sr. Data Engineer in Jalisco, Mexico. I build the pipelines that take data from its source to the report, and I've worked with data since 2020."),
-    "h_tools": ("Con qué trabajo", "What I work with"),
+    "lead": ("Soy Sr. Data Engineer en Jalisco, México, con 7 años de experiencia. Construyo los pipelines que llevan los datos desde su origen hasta el reporte.",
+             "I'm a Sr. Data Engineer in Jalisco, Mexico, with 7 years of experience. I build the pipelines that take data from its source to the report."),
+    "cv": ("Descargar CV (en inglés)", "Download CV"),
+    "photo": ("Retrato de Eliseo Madrid", "Portrait of Eliseo Madrid"),
+    "headline": ("Sr. Data Engineer | Azure, Databricks, PySpark, dbt y Airflow", "Sr. Data Engineer | Azure, Databricks, PySpark, dbt and Airflow"),
+    "place": ("Jalisco, México", "Jalisco, Mexico"),
+    "h_about": ("Acerca de", "About"),
+    "about": ("Me enfoco en automatizar procesos, cuidar la calidad de los datos y aprovechar mejor los recursos de TI. También he liderado equipos.",
+              "I focus on automating processes, ensuring data quality and making better use of IT resources. I've also led teams."),
+    "h_edu": ("Educación", "Education"),
+    "degree": ("Ingeniería en Robótica", "B.S. in Robotics Engineering"),
+    "award": ("Ganador del concurso de proyectos modulares, nov 2020", "Winner of the modular project contest, Nov 2020"),
+    "h_lang": ("Idiomas", "Languages"),
+    "es": ("Español", "Spanish"), "es_l": ("Nativo", "Native"),
+    "en": ("Inglés", "English"), "en_l": ("B2, intermedio alto (EF SET 59/100)", "B2, upper intermediate (EF SET 59/100)"),
+    "mail": ("Correo", "Email"),
+    "h_tools": ("Aptitudes", "Skills"),
     "s_tools": ("Mis herramientas principales, según el lugar que ocupan en un flujo de datos.",
                 "My main tools, placed where they sit in a data flow."),
     "st1": ("Origen", "Source"), "st2": ("Ingesta", "Ingestion"), "st3": ("Transformación", "Transformation"), "st4": ("Entrega", "Delivery"),
@@ -49,11 +64,9 @@ T = {
     "db_n": ("Tienda con dbt", "Store with dbt"),
     "db": ("Práctica de modelado con datos ficticios: capas staging y marts, modelo incremental, historial de cambios y pruebas de calidad.",
            "Modelling practice with fictional data: staging and marts layers, an incremental model, change history and quality tests."),
-    "h_exp": ("Experiencia", "Experience"), "h_cert": ("Certificaciones y estudios", "Certifications and education"),
-    "cred": ("Credencial", "Credential"),
-    "h_contact": ("¿Hablamos?", "Let's talk"),
-    "contact": ("La forma más fácil de encontrarme es LinkedIn. Hablo español e inglés (B2).",
-                "The easiest way to reach me is LinkedIn. I speak Spanish and English (B2)."),
+    "h_exp": ("Experiencia", "Experience"), "h_cert": ("Licencias y certificaciones", "Licenses and certifications"),
+    "verify": ("Verificar credencial", "Verify credential"),
+    "h_contact": ("Contacto", "Contact"),
 }
 
 MORE = [
@@ -63,7 +76,7 @@ MORE = [
 ]
 
 JOBS = [
-    (("Ene 2024 – hoy", "Jan 2024 – present"), "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
+    (("Ene 2024 – hoy", "Jan 2024 – present"), "EX", "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
         ("Diseño y optimizo pipelines en Azure Data Factory y Databricks (PySpark), desde Raw hasta Gold, con cargas incrementales y validaciones.",
          "I design and optimize pipelines in Azure Data Factory and Databricks (PySpark), from Raw to Gold, with incremental loads and validation."),
         ("Orquesto los flujos con Apache Airflow: dependencias, reintentos, monitoreo y alertas.",
@@ -72,27 +85,29 @@ JOBS = [
          "I automate tests and deployments with GitHub Actions, and configure Spark clusters for performance and cost."),
         ("Llevo el proceso completo, hasta los data marts y los reportes de Power BI.",
          "I own the process end to end, through to data marts and Power BI reports.")]),
-    (("May 2022 – dic 2023", "May 2022 – Dec 2023"), "Data Engineer & Technical Lead", ("C&A México, híbrido", "C&A México, hybrid"), [
+    (("May 2022 – dic 2023", "May 2022 – Dec 2023"), "C&A", "Data Engineer & Technical Lead", ("C&A México, híbrido", "C&A México, hybrid"), [
         ("Lideré un equipo de especialistas en procesamiento de datos e integración entre sistemas.",
          "I led a team of specialists in data processing and system integration."),
         ("Automaticé procesos ETL con Oracle Data Integrator, Control-M y Python en Linux.",
          "I automated ETL processes with Oracle Data Integrator, Control-M and Python on Linux."),
         ("Implementé flujos ELT con dbt, con modelos incrementales y pruebas, que redujeron el tiempo de proceso.",
          "I implemented ELT workflows in dbt, with incremental models and tests, that reduced processing time.")]),
-    (("Nov 2020 – may 2022", "Nov 2020 – May 2022"), "Jr. Data Analyst / Jr. Data Engineer", ("Promedica García", "Promedica García"), [
+    (("Nov 2020 – may 2022", "Nov 2020 – May 2022"), "PG", "Jr. Data Analyst / Jr. Data Engineer", ("Promedica García", "Promedica García"), [
         ("Construí tableros de logística con Power BI, Excel (VBA) y Python.",
          "I built logistics dashboards with Power BI, Excel (VBA) and Python."),
         ("Administré bases de datos SQL Server, con procedimientos almacenados y procesos ETL.",
          "I administered SQL Server databases, with stored procedures and ETL processes.")]),
 ]
 
+# Insignias oficiales: fecha, nombre, número de credencial, imagen y alto de la imagen (ancho 360)
+BADGES = [
+    (("Dic 2026", "Dec 2026"), "Generative AI Fundamentals", "202951998", "badge-generative-ai", 403),
+    (("Nov 2026", "Nov 2026"), "Databricks Fundamentals", "170812104", "badge-databricks-fundamentals", 404),
+]
+
 CERTS = [
-    (("Dic 2026", "Dec 2026"), "Generative AI Fundamentals", "Databricks Academy", "202951998"),
-    (("Ene 2026", "Jan 2026"), "Databricks Fundamentals", "Databricks Academy", "170812104"),
-    (("Dic 2023", "Dec 2023"), "Complete Linux Course: Command Line and Shell Scripting", ("Udemy, 20.5 horas", "Udemy, 20.5 hours"), None),
-    (("Oct 2022", "Oct 2022"), "Oracle Data Integrator 12c: Integration and Administration", ("Certificado de finalización", "Certificate of completion"), None),
-    (("2016 – 2021", "2016 – 2021"), ("Ingeniería en Robótica", "B.S. in Robotics Engineering"), "Universidad de Guadalajara", None),
-    (("Nov 2020", "Nov 2020"), ("Ganador del concurso de proyectos modulares", "Winner, modular project contest"), "Universidad de Guadalajara", None),
+    (("Dic 2023", "Dec 2023"), "Complete Linux Course: Command Line and Shell Scripting", ("Udemy, 20.5 horas", "Udemy, 20.5 hours")),
+    (("Oct 2022", "Oct 2022"), "Oracle Data Integrator 12c: Integration and Administration", ("Certificado de finalización", "Certificate of completion")),
 ]
 
 
@@ -107,12 +122,16 @@ def page(i):
     proj = lambda name, text, tech, links: (
         f'<article class="proj"><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
         + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></article>")
-    jobs = "".join(
-        f'<article class="job"><div class="when">{pick(w)}</div><div><h3>{pick(r)}</h3><p class="org">{pick(o)}</p><ul>'
-        + "".join(f"<li>{pick(b)}</li>" for b in bs) + "</ul></div></article>" for w, r, o, bs in JOBS)
-    certs = "".join(
-        f'<li><span class="when">{pick(w)}</span><div><strong>{pick(n)}</strong><small>{pick(by)}'
-        + (f". {t['cred']} {c}" if c else "") + "</small></div></li>" for w, n, by, c in CERTS)
+    row = lambda mark, title, org, when, extra="": (
+        f'<article class="row"><span class="mark" aria-hidden="true">{mark}</span><div><h3>{title}</h3><p>{org}</p><p class="when">{when}</p>{extra}</div></article>')
+    jobs = "".join(row(e(m), pick(r), pick(o), pick(w), "<ul>" + "".join(f"<li>{pick(b)}</li>" for b in bs) + "</ul>")
+                   for w, m, r, o, bs in JOBS)
+    certs = "".join(row(m, pick(n), pick(by), pick(w)) for m, (w, n, by) in zip(("LX", "ODI"), CERTS))
+    badges = "".join(
+        f'<a class="badge" href="https://credentials.databricks.com/{c}"><span class="shield {img}">'
+        f'<img src="/assets/{img}.webp" width="360" height="{h}" alt=""></span>'
+        f'<span><strong>{n}</strong><small>Databricks Academy, {pick(w)}</small><u>{t["verify"]}</u></span></a>'
+        for w, n, c, img, h in BADGES)
     more = "".join(f"<dt>{pick(k)}</dt><dd>{e(v)}</dd>" for k, v in MORE)
     other = '<a href="/en/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/" lang="es" hreflang="es">Español</a>'
     return f"""<!DOCTYPE html>
@@ -128,6 +147,7 @@ def page(i):
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
+<meta property="og:image" content="{SITE}/assets/eliseo-madrid.webp">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -136,19 +156,35 @@ def page(i):
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header class="wrap top">
-<nav aria-label="{t['nav']}"><a href="#tools">{t['n_tools']}</a><a href="#projects">{t['n_proj']}</a><a href="#experience">{t['n_exp']}</a><a href="#certs">{t['n_cert']}</a></nav>
+<header class="bar"><div class="wrap">
+<a class="home" href="#top">Eliseo Madrid</a>
+<nav aria-label="{t['nav']}"><a href="#projects">{t['n_proj']}</a><a href="#experience">{t['n_exp']}</a><a href="#certs">{t['n_cert']}</a><a href="#skills">{t['n_tools']}</a></nav>
 <div class="tools">{other}<button id="theme" type="button" hidden data-dark="{t['dark']}" data-light="{t['light']}"></button></div>
-</header>
-<main class="wrap">
-<div class="hero">
+</div></header>
+<div class="wrap cols" id="top">
+<main>
+<section class="card intro">
+<svg class="cover" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="200"/><path class="c1" d="M0 40C200 40 240 110 420 110S640 74 800 74"/><path class="c2" d="M0 100C180 100 260 124 420 124S640 100 800 100"/><path class="c3" d="M0 165C200 165 260 138 420 138S640 126 800 126"/></svg>
+<img class="photo" src="/assets/eliseo-madrid.webp" width="400" height="400" alt="{t['photo']}">
 <h1>Eliseo Madrid</h1>
-<p class="lead">{t['lead']}</p>
-<div class="cta"><a class="btn main" href="{LINKEDIN}">LinkedIn</a><a class="btn" href="{GITHUB}">GitHub</a></div>
+<p class="headline">{t['headline']}</p>
+<p class="when">{t['place']}</p>
+<div class="cta"><a class="btn main" href="/cv/Eliseo_Madrid_CV.pdf" download>{t['cv']}</a><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn" href="{GITHUB}">GitHub</a></div>
+</section>
+<section class="card"><h2>{t['h_about']}</h2><p class="text">{t['lead']} {t['about']}</p></section>
+<section class="card" id="projects"><h2>{t['h_proj']}</h2>
+<div class="feature">
+<img src="/assets/territory-mapping.webp" width="1100" height="880" alt="{t['tm_alt']}">
+{proj('Territory Mapping', t['tm'], 'Python, FastAPI, OpenStreetMap', [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
 </div>
-<section id="tools">
-<h2>{t['h_tools']}</h2>
-<p class="sub">{t['s_tools']}</p>
+{proj(t['tk_n'], t['tk'], 'Django, SQL Server, Docker, Nginx', [(t['code'], GITHUB + '/tickets'), (t['live'], 'https://soporte.madridmoreno.com')])}
+{proj(t['cc_n'], t['cc'], 'Python, ReportLab', [(t['code'], GITHUB + '/api-circulo-de-credito')])}
+{proj(t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
+</section>
+<section class="card" id="experience"><h2>{t['h_exp']}</h2>{jobs}</section>
+<section class="card"><h2>{t['h_edu']}</h2>{row('UdeG', 'Universidad de Guadalajara', t['degree'], '2016 – 2021', f"<p class='text'>{t['award']}</p>")}</section>
+<section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div>{certs}</section>
+<section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>
 {stage(t['st1'], node('REST APIs', t['rest'], to='adf'), node('SQL Server', t['sqls'], to='adf'), node('Oracle', t['oracle'], to='odi'))}
 {stage(t['st2'], node('Azure Data Factory', t['adf'], 'adf', 'dbx'), node('Oracle Data Integrator', 'ETL', 'odi', 'dbt'))}
@@ -158,24 +194,15 @@ def page(i):
 <div class="orch"><span>{t['orch']}</span><strong>Apache Airflow</strong><strong>Control-M</strong><strong>GitHub Actions</strong></div>
 <dl class="more">{more}</dl>
 </section>
-<section id="projects">
-<h2>{t['h_proj']}</h2>
-<p class="sub">{t['s_proj']}</p>
-<div class="feature">
-<img src="/assets/territory-mapping.webp" width="1100" height="880" alt="{t['tm_alt']}">
-{proj('Territory Mapping', t['tm'], 'Python, FastAPI, OpenStreetMap', [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
-</div>
-<div class="list">
-{proj(t['tk_n'], t['tk'], 'Django, SQL Server, Docker, Nginx', [(t['code'], GITHUB + '/tickets'), (t['live'], 'https://soporte.madridmoreno.com')])}
-{proj(t['cc_n'], t['cc'], 'Python, ReportLab', [(t['code'], GITHUB + '/api-circulo-de-credito')])}
-{proj(t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
-</div>
-</section>
-<section id="experience"><h2>{t['h_exp']}</h2>{jobs}</section>
-<section id="certs"><h2>{t['h_cert']}</h2><ul class="certs">{certs}</ul></section>
 </main>
-<footer><div class="wrap"><h2>{t['h_contact']}</h2><p>{t['contact']}</p>
-<div class="cta"><a class="btn main" href="{LINKEDIN}">LinkedIn</a><a class="btn" href="{GITHUB}">GitHub</a></div></div></footer>
+<aside>
+<section class="card"><h2>{t['h_contact']}</h2><dl class="facts">
+<dt>{t['mail']}</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+<dt>LinkedIn</dt><dd><a href="{LINKEDIN}">in/mxme980127</a></dd>
+<dt>GitHub</dt><dd><a href="{GITHUB}">EliseoMx</a></dd></dl></section>
+<section class="card"><h2>{t['h_lang']}</h2><dl class="facts"><dt>{t['es']}</dt><dd>{t['es_l']}</dd><dt>{t['en']}</dt><dd>{t['en_l']}</dd></dl></section>
+</aside>
+</div>
 </body>
 </html>
 """

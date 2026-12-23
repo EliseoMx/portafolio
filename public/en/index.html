@@ -11,6 +11,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eliseo Madrid, Sr. Data Engineer">
 <meta property="og:description" content="Data Engineer in Jalisco, Mexico. Data pipelines with Azure, Databricks, PySpark, dbt and Airflow.">
+<meta property="og:image" content="https://madridmoreno.com/assets/eliseo-madrid.webp">
 <meta property="og:url" content="https://madridmoreno.com/en/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,19 +20,35 @@
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header class="wrap top">
-<nav aria-label="Sections"><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certs">Certifications</a></nav>
+<header class="bar"><div class="wrap">
+<a class="home" href="#top">Eliseo Madrid</a>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#skills">Skills</a></nav>
 <div class="tools"><a href="/" lang="es" hreflang="es">Español</a><button id="theme" type="button" hidden data-dark="Dark mode" data-light="Light mode"></button></div>
-</header>
-<main class="wrap">
-<div class="hero">
+</div></header>
+<div class="wrap cols" id="top">
+<main>
+<section class="card intro">
+<svg class="cover" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="200"/><path class="c1" d="M0 40C200 40 240 110 420 110S640 74 800 74"/><path class="c2" d="M0 100C180 100 260 124 420 124S640 100 800 100"/><path class="c3" d="M0 165C200 165 260 138 420 138S640 126 800 126"/></svg>
+<img class="photo" src="/assets/eliseo-madrid.webp" width="400" height="400" alt="Portrait of Eliseo Madrid">
 <h1>Eliseo Madrid</h1>
-<p class="lead">I&#x27;m a Sr. Data Engineer in Jalisco, Mexico. I build the pipelines that take data from its source to the report, and I&#x27;ve worked with data since 2020.</p>
-<div class="cta"><a class="btn main" href="https://www.linkedin.com/in/mxme980127/">LinkedIn</a><a class="btn" href="https://github.com/EliseoMx">GitHub</a></div>
+<p class="headline">Sr. Data Engineer | Azure, Databricks, PySpark, dbt and Airflow</p>
+<p class="when">Jalisco, Mexico</p>
+<div class="cta"><a class="btn main" href="/cv/Eliseo_Madrid_CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/mxme980127/">LinkedIn</a><a class="btn" href="https://github.com/EliseoMx">GitHub</a></div>
+</section>
+<section class="card"><h2>About</h2><p class="text">I&#x27;m a Sr. Data Engineer in Jalisco, Mexico, with 7 years of experience. I build the pipelines that take data from its source to the report. I focus on automating processes, ensuring data quality and making better use of IT resources. I&#x27;ve also led teams.</p></section>
+<section class="card" id="projects"><h2>Projects</h2>
+<div class="feature">
+<img src="/assets/territory-mapping.webp" width="1100" height="880" alt="Map of part of Zapopan with a territory outlined in red and a pin on each corner">
+<article class="proj"><h3>Territory Mapping</h3><p>Takes a territory&#x27;s coordinates and produces an image of the area: the local map, the polygon and a pin on every vertex. It runs as a Windows program or as an API, with no key or account needed.</p><p class="tech">Python, FastAPI, OpenStreetMap</p><div class="links"><a href="https://github.com/EliseoMx/Territory_Mapping" aria-label="Code: Territory Mapping">Code</a><a href="https://github.com/EliseoMx/Territory_Mapping_API" aria-label="API code: Territory Mapping">API code</a></div></article>
 </div>
-<section id="tools">
-<h2>What I work with</h2>
-<p class="sub">My main tools, placed where they sit in a data flow.</p>
+<article class="proj"><h3>Ticketing system</h3><p>Technical support for multiple companies, with roles, email notifications and a PDF history when each case closes. It runs on my own server.</p><p class="tech">Django, SQL Server, Docker, Nginx</p><div class="links"><a href="https://github.com/EliseoMx/tickets" aria-label="Code: Ticketing system">Code</a><a href="https://soporte.madridmoreno.com" aria-label="See it live: Ticketing system">See it live</a></div></article>
+<article class="proj"><h3>Círculo de Crédito API</h3><p>Client that retrieves credit reports and delivers them as JSON, XML or PDF, ready to plug into other processes.</p><p class="tech">Python, ReportLab</p><div class="links"><a href="https://github.com/EliseoMx/api-circulo-de-credito" aria-label="Code: Círculo de Crédito API">Code</a></div></article>
+<article class="proj"><h3>Store with dbt</h3><p>Modelling practice with fictional data: staging and marts layers, an incremental model, change history and quality tests.</p><p class="tech">dbt, DuckDB, SQL</p><div class="links"><a href="https://github.com/EliseoMx/dbt_practica" aria-label="Code: Store with dbt">Code</a></div></article>
+</section>
+<section class="card" id="experience"><h2>Experience</h2><article class="row"><span class="mark" aria-hidden="true">EX</span><div><h3>Sr. Data Engineer</h3><p>Experis IT / Grupo Modelo, remote</p><p class="when">Jan 2024 – present</p><ul><li>I design and optimize pipelines in Azure Data Factory and Databricks (PySpark), from Raw to Gold, with incremental loads and validation.</li><li>I orchestrate workflows with Apache Airflow: dependencies, retries, monitoring and alerting.</li><li>I automate tests and deployments with GitHub Actions, and configure Spark clusters for performance and cost.</li><li>I own the process end to end, through to data marts and Power BI reports.</li></ul></div></article><article class="row"><span class="mark" aria-hidden="true">C&amp;A</span><div><h3>Data Engineer &amp; Technical Lead</h3><p>C&amp;A México, hybrid</p><p class="when">May 2022 – Dec 2023</p><ul><li>I led a team of specialists in data processing and system integration.</li><li>I automated ETL processes with Oracle Data Integrator, Control-M and Python on Linux.</li><li>I implemented ELT workflows in dbt, with incremental models and tests, that reduced processing time.</li></ul></div></article><article class="row"><span class="mark" aria-hidden="true">PG</span><div><h3>Jr. Data Analyst / Jr. Data Engineer</h3><p>Promedica García</p><p class="when">Nov 2020 – May 2022</p><ul><li>I built logistics dashboards with Power BI, Excel (VBA) and Python.</li><li>I administered SQL Server databases, with stored procedures and ETL processes.</li></ul></div></article></section>
+<section class="card"><h2>Education</h2><article class="row"><span class="mark" aria-hidden="true">UdeG</span><div><h3>Universidad de Guadalajara</h3><p>B.S. in Robotics Engineering</p><p class="when">2016 – 2021</p><p class='text'>Winner of the modular project contest, Nov 2020</p></div></article></section>
+<section class="card" id="certs"><h2>Licenses and certifications</h2><div class="badges"><a class="badge" href="https://credentials.databricks.com/202951998"><span class="shield badge-generative-ai"><img src="/assets/badge-generative-ai.webp" width="360" height="403" alt=""></span><span><strong>Generative AI Fundamentals</strong><small>Databricks Academy, Dec 2026</small><u>Verify credential</u></span></a><a class="badge" href="https://credentials.databricks.com/170812104"><span class="shield badge-databricks-fundamentals"><img src="/assets/badge-databricks-fundamentals.webp" width="360" height="404" alt=""></span><span><strong>Databricks Fundamentals</strong><small>Databricks Academy, Nov 2026</small><u>Verify credential</u></span></a></div><article class="row"><span class="mark" aria-hidden="true">LX</span><div><h3>Complete Linux Course: Command Line and Shell Scripting</h3><p>Udemy, 20.5 hours</p><p class="when">Dec 2023</p></div></article><article class="row"><span class="mark" aria-hidden="true">ODI</span><div><h3>Oracle Data Integrator 12c: Integration and Administration</h3><p>Certificate of completion</p><p class="when">Oct 2022</p></div></article></section>
+<section class="card" id="skills"><h2>Skills</h2><p class="when">My main tools, placed where they sit in a data flow.</p>
 <div class="flow"><svg aria-hidden="true"></svg>
 <div class="stage"><h3>Source</h3><ul><li class="node" data-to="adf">REST APIs<small>authentication and pagination</small></li><li class="node" data-to="adf">SQL Server<small>administration and procedures</small></li><li class="node" data-to="odi">Oracle<small>cross-system integrations</small></li></ul></div>
 <div class="stage"><h3>Ingestion</h3><ul><li class="node" id="adf" data-to="dbx">Azure Data Factory<small>incremental loads and CDC</small></li><li class="node" id="odi" data-to="dbt">Oracle Data Integrator<small>ETL</small></li></ul></div>
@@ -41,23 +58,14 @@
 <div class="orch"><span>Orchestration and deployment</span><strong>Apache Airflow</strong><strong>Control-M</strong><strong>GitHub Actions</strong></div>
 <dl class="more"><dt>Languages</dt><dd>Python, PySpark, SQL, Shell</dd><dt>Data</dt><dd>Apache Spark, Delta Lake, Medallion, Power Automate, DuckDB</dd><dt>Applications</dt><dd>Django, FastAPI, Docker, Linux</dd></dl>
 </section>
-<section id="projects">
-<h2>Projects</h2>
-<p class="sub">A selection of what I&#x27;ve built. The code is on GitHub.</p>
-<div class="feature">
-<img src="/assets/territory-mapping.webp" width="1100" height="880" alt="Map of part of Zapopan with a territory outlined in red and a pin on each corner">
-<article class="proj"><h3>Territory Mapping</h3><p>Takes a territory&#x27;s coordinates and produces an image of the area: the local map, the polygon and a pin on every vertex. It runs as a Windows program or as an API, with no key or account needed.</p><p class="tech">Python, FastAPI, OpenStreetMap</p><div class="links"><a href="https://github.com/EliseoMx/Territory_Mapping" aria-label="Code: Territory Mapping">Code</a><a href="https://github.com/EliseoMx/Territory_Mapping_API" aria-label="API code: Territory Mapping">API code</a></div></article>
-</div>
-<div class="list">
-<article class="proj"><h3>Ticketing system</h3><p>Technical support for multiple companies, with roles, email notifications and a PDF history when each case closes. It runs on my own server.</p><p class="tech">Django, SQL Server, Docker, Nginx</p><div class="links"><a href="https://github.com/EliseoMx/tickets" aria-label="Code: Ticketing system">Code</a><a href="https://soporte.madridmoreno.com" aria-label="See it live: Ticketing system">See it live</a></div></article>
-<article class="proj"><h3>Círculo de Crédito API</h3><p>Client that retrieves credit reports and delivers them as JSON, XML or PDF, ready to plug into other processes.</p><p class="tech">Python, ReportLab</p><div class="links"><a href="https://github.com/EliseoMx/api-circulo-de-credito" aria-label="Code: Círculo de Crédito API">Code</a></div></article>
-<article class="proj"><h3>Store with dbt</h3><p>Modelling practice with fictional data: staging and marts layers, an incremental model, change history and quality tests.</p><p class="tech">dbt, DuckDB, SQL</p><div class="links"><a href="https://github.com/EliseoMx/dbt_practica" aria-label="Code: Store with dbt">Code</a></div></article>
-</div>
-</section>
-<section id="experience"><h2>Experience</h2><article class="job"><div class="when">Jan 2024 – present</div><div><h3>Sr. Data Engineer</h3><p class="org">Experis IT / Grupo Modelo, remote</p><ul><li>I design and optimize pipelines in Azure Data Factory and Databricks (PySpark), from Raw to Gold, with incremental loads and validation.</li><li>I orchestrate workflows with Apache Airflow: dependencies, retries, monitoring and alerting.</li><li>I automate tests and deployments with GitHub Actions, and configure Spark clusters for performance and cost.</li><li>I own the process end to end, through to data marts and Power BI reports.</li></ul></div></article><article class="job"><div class="when">May 2022 – Dec 2023</div><div><h3>Data Engineer &amp; Technical Lead</h3><p class="org">C&amp;A México, hybrid</p><ul><li>I led a team of specialists in data processing and system integration.</li><li>I automated ETL processes with Oracle Data Integrator, Control-M and Python on Linux.</li><li>I implemented ELT workflows in dbt, with incremental models and tests, that reduced processing time.</li></ul></div></article><article class="job"><div class="when">Nov 2020 – May 2022</div><div><h3>Jr. Data Analyst / Jr. Data Engineer</h3><p class="org">Promedica García</p><ul><li>I built logistics dashboards with Power BI, Excel (VBA) and Python.</li><li>I administered SQL Server databases, with stored procedures and ETL processes.</li></ul></div></article></section>
-<section id="certs"><h2>Certifications and education</h2><ul class="certs"><li><span class="when">Dec 2026</span><div><strong>Generative AI Fundamentals</strong><small>Databricks Academy. Credential 202951998</small></div></li><li><span class="when">Jan 2026</span><div><strong>Databricks Fundamentals</strong><small>Databricks Academy. Credential 170812104</small></div></li><li><span class="when">Dec 2023</span><div><strong>Complete Linux Course: Command Line and Shell Scripting</strong><small>Udemy, 20.5 hours</small></div></li><li><span class="when">Oct 2022</span><div><strong>Oracle Data Integrator 12c: Integration and Administration</strong><small>Certificate of completion</small></div></li><li><span class="when">2016 – 2021</span><div><strong>B.S. in Robotics Engineering</strong><small>Universidad de Guadalajara</small></div></li><li><span class="when">Nov 2020</span><div><strong>Winner, modular project contest</strong><small>Universidad de Guadalajara</small></div></li></ul></section>
 </main>
-<footer><div class="wrap"><h2>Let&#x27;s talk</h2><p>The easiest way to reach me is LinkedIn. I speak Spanish and English (B2).</p>
-<div class="cta"><a class="btn main" href="https://www.linkedin.com/in/mxme980127/">LinkedIn</a><a class="btn" href="https://github.com/EliseoMx">GitHub</a></div></div></footer>
+<aside>
+<section class="card"><h2>Contact</h2><dl class="facts">
+<dt>Email</dt><dd><a href="mailto:mxme980127@outlook.es">mxme980127@outlook.es</a></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mxme980127/">in/mxme980127</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/EliseoMx">EliseoMx</a></dd></dl></section>
+<section class="card"><h2>Languages</h2><dl class="facts"><dt>Spanish</dt><dd>Native</dd><dt>English</dt><dd>B2, upper intermediate (EF SET 59/100)</dd></dl></section>
+</aside>
+</div>
 </body>
 </html>

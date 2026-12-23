@@ -2,11 +2,11 @@
 
 Código de [madridmoreno.com](https://madridmoreno.com): una página estática en español e inglés, servida con Nginx en Docker.
 
-## Cambiar el contenido
+## Publicar cambios
 
-1. Edita los textos en `build.py` (cada uno está en los dos idiomas). Los estilos están en `public/assets/site.css`.
-2. Genera las páginas: `python3 build.py`
-3. Publica en el servidor: `sudo docker compose up -d --build`
+1. **Textos:** edita `build.py` (cada uno está en los dos idiomas). Los estilos están en `public/assets/site.css`.
+2. **CV:** guarda el PDF nuevo en `../CV`, con "CV" en el nombre. Se usa el más reciente y se le quita el teléfono.
+3. Ejecuta `./publicar.sh "qué cambió"`: genera las páginas, actualiza el servidor y sube los cambios a GitHub.
 
 `public/index.html` y `public/en/index.html` se generan; no los edites a mano.
 
