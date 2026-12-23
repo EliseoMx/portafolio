@@ -5,6 +5,7 @@ Para cambiar un texto, edítalo aquí en los dos idiomas y ejecuta: python3 buil
 import hashlib
 import json
 import re
+from datetime import date
 from html import escape as e
 from pathlib import Path
 
@@ -16,6 +17,11 @@ LINKEDIN = "https://www.linkedin.com/in/mxme980127/"
 # Número de cédula profesional. Vacío = no se muestra. La SEP no da una liga por persona: se busca por número.
 CEDULA = "13890212"
 SEP = "https://cedulaprofesional.sep.gob.mx/"
+# Constancia de la SEP: dura 30 días; al vencer deja de mostrarse en la siguiente publicación.
+# Con una nueva: cambia folio y fecha, y genera otra vez public/assets/qr-constancia.svg.
+# La liga del QR original incluye la CURP: aquí va solo el folio.
+FOLIO, FOLIO_VENCE = "7760615", date(2027, 1, 22)
+FOLIO_URL = f"{SEP}cedula-profesional/validar-folio?id={FOLIO}"
 
 # Cada texto es (español, inglés)
 T = {
@@ -39,6 +45,10 @@ T = {
     "h_edu": ("Educación", "Education"),
     "degree": ("Ingeniería Robótica", "B.S. in Robotics Engineering"),
     "ced": ("Cédula profesional", "Professional license (Mexico)"), "ced_v": ("Buscar en la SEP", "Look it up at SEP"),
+    "con": ("Constancia de Situación Profesional", "Professional Status Certificate"),
+    "con_by": ("Secretaría de Educación Pública (SEP)", "Mexican Ministry of Public Education (SEP)"),
+    "con_when": ("Dic 2026, folio 007760615", "Dec 2026, folio 007760615"),
+    "con_v": ("Validar en la SEP", "Validate with SEP"), "con_qr": ("Código QR para validar la constancia en la SEP", "QR code to validate the certificate with SEP"),
     "copy": ("Copiar número", "Copy number"), "copied": ("Copiado", "Copied"),
     "docker": ("Todo corre en Docker", "Everything runs in Docker"), "see": ("Ver diploma", "View certificate"),
     "h_lang": ("Idiomas", "Languages"),
@@ -203,6 +213,9 @@ def page(i):
     cedula = (
         f'<p>{t["ced"]}: <strong id="license">{e(CEDULA)}</strong></p><div class="links"><button id="copy" type="button" hidden data-done="{t["copied"]}" aria-live="polite">{t["copy"]}</button>'
         f'<a href="{SEP}" target="_blank" rel="noopener">{t["ced_v"]}</a></div>') if CEDULA else ""
+    status = "" if date.today() > FOLIO_VENCE else (
+        f'<article class="paper"><a class="sheet qr" href="{FOLIO_URL}" target="_blank" rel="noopener"><img src="/assets/qr-constancia.svg" width="160" height="160" alt="{t["con_qr"]}"></a>'
+        f'<div><h3>{t["con"]}</h3><p>{t["con_by"]}</p><p class="when">{t["con_when"]}</p><div class="links"><a href="{FOLIO_URL}" target="_blank" rel="noopener">{t["con_v"]}</a></div></div></article>')
     more = "".join(f"<dt>{pick(k)}</dt><dd>{tools(v)}</dd>" for k, v in MORE)
     other = '<a href="/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/es/" lang="es" hreflang="es">Español</a>'
     person = json.dumps({
@@ -263,7 +276,7 @@ def page(i):
 {proj(graph(t['db_alt'], DBT_NODES, DBT_EDGES), t['db_n'], t['db'], steps('db'), [(t['code'], GITHUB + '/dbt_practica')])}
 </div>
 </section>
-<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021', cedula)}<div class="papers">{paper(*AWARD)}</div></section>
+<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021', cedula)}<div class="papers">{status}{paper(*AWARD)}</div></section>
 <section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div><div class="papers">{certs}</div></section>
 <section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>

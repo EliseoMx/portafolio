@@ -99,6 +99,7 @@ aside{position:sticky;top:4.75rem}
 .sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,rgb(255 214 130/.55) 50%,transparent 58%) 130% 0/260% 100% no-repeat;animation:shine 7s linear infinite}
 .paper+.paper .sheet::after{animation-delay:1s}
 .paper:hover .sheet{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 24px -12px rgb(0 0 0/.45)}
+.sheet.qr{aspect-ratio:1}.sheet.qr::after{content:none}
 .paper .links{margin-top:.35rem}
 /* flujo de datos */
 .flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2.1rem;margin-top:1.25rem}
