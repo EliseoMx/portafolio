@@ -13,5 +13,6 @@ Código de [madridmoreno.com](https://madridmoreno.com): una página estática e
 ## Créditos
 
 - Mapa: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Diplomas e insignias: emitidos por Databricks Academy, Udemy, Oracle University y CUCEI.
 - Tipografía: [Archivo](https://github.com/Omnibus-Type/Archivo), licencia SIL OFL 1.1.
 - Los logos e insignias pertenecen a sus respectivas empresas y se muestran solo para identificarlas.

@@ -2,6 +2,7 @@
 
 Para cambiar un texto, edítalo aquí en los dos idiomas y ejecuta: python3 build.py
 """
+import json
 from html import escape as e
 from pathlib import Path
 
@@ -31,7 +32,7 @@ T = {
               "I focus on automating processes, ensuring data quality and making better use of IT resources. I've also led teams."),
     "h_edu": ("Educación", "Education"),
     "degree": ("Ingeniería en Robótica", "B.S. in Robotics Engineering"),
-    "award": ("Ganador del concurso de proyectos modulares, nov 2020", "Winner of the modular project contest, Nov 2020"),
+    "see": ("Ver diploma", "View certificate"),
     "h_lang": ("Idiomas", "Languages"),
     "es": ("Español", "Spanish"), "es_l": ("Nativo", "Native"),
     "en": ("Inglés", "English"), "en_l": ("B2, intermedio alto (EF SET 59/100)", "B2, upper intermediate (EF SET 59/100)"),
@@ -56,6 +57,9 @@ T = {
     "tm_alt": ("Mapa de una zona de Zapopan con un territorio delimitado en rojo y un pin en cada esquina",
                "Map of part of Zapopan with a territory outlined in red and a pin on each corner"),
     "code": ("Código", "Code"), "code_api": ("Código de la API", "API code"), "live": ("Ver en línea", "See it live"),
+    "tk_alt": ("Pantalla de bienvenida del sistema de tickets con los pasos de un caso", "Welcome screen of the ticketing system showing the steps of a case"),
+    "cc_alt": ("La API entrega el reporte en JSON, XML o PDF", "The API delivers the report as JSON, XML or PDF"),
+    "db_alt": ("Linaje de dbt: de las tablas raw a staging y a los modelos dim_clientes y fct_pedidos", "dbt lineage: from raw tables to staging and the dim_clientes and fct_pedidos models"),
     "tk_n": ("Sistema de tickets", "Ticketing system"),
     "tk": ("Soporte técnico para varias empresas, con roles, avisos por correo y un PDF con el historial al cerrar cada caso. Corre en mi propio servidor.",
            "Technical support for multiple companies, with roles, email notifications and a PDF history when each case closes. It runs on my own server."),
@@ -101,15 +105,26 @@ JOBS = [
 ]
 
 # Insignias oficiales: fecha, nombre, número de credencial, imagen y alto de la imagen (ancho 360)
+CC_NODES = {"api": (30, 125, 130, "Credit report API"), "json": (270, 60, 100, "JSON"), "xml": (270, 125, 100, "XML"), "pdf": (270, 190, 100, "PDF")}
+CC_EDGES = [("api", "json"), ("api", "xml"), ("api", "pdf")]
+DBT_NODES = {"rc": (14, 85, 92, "raw.clientes"), "rp": (14, 165, 92, "raw.pedidos"), "sc": (154, 85, 92, "stg_clientes"),
+             "sp": (154, 165, 92, "stg_pedidos"), "dim": (294, 85, 92, "dim_clientes"), "fct": (294, 165, 92, "fct_pedidos")}
+DBT_EDGES = [("rc", "sc"), ("rp", "sp"), ("sc", "dim"), ("sp", "dim"), ("sp", "fct")]
+
 BADGES = [
     (("Dic 2026", "Dec 2026"), "Generative AI Fundamentals", "202951998", "badge-generative-ai", 403),
     (("Nov 2026", "Nov 2026"), "Databricks Fundamentals", "170812104", "badge-databricks-fundamentals", 404),
 ]
 
+# Diplomas: imagen, ancho, alto, título, quién lo emite, fecha y link para verificarlo (o None)
 CERTS = [
-    (("Dic 2023", "Dec 2023"), "Complete Linux Course: Command Line and Shell Scripting", ("Udemy, 20.5 horas", "Udemy, 20.5 hours")),
-    (("Oct 2022", "Oct 2022"), "Oracle Data Integrator 12c: Integration and Administration", ("Certificado de finalización", "Certificate of completion")),
+    ("linux-udemy", 1000, 737, ("Curso completo de Linux: comandos y Shell Script", "Complete Linux Course: Command Line and Shell Scripting"),
+     ("Udemy, 20.5 horas", "Udemy, 20.5 hours"), ("Dic 2023", "Dec 2023"), "https://ude.my/UC-37454224-b144-4622-9439-59930815eaf7"),
+    ("oracle-odi", 1000, 679, "Oracle Data Integrator 12c: Integration and Administration",
+     ("Oracle University, 40 horas", "Oracle University, 40 hours"), ("Oct 2022", "Oct 2022"), None),
 ]
+AWARD = ("brazo-robotico", 960, 720, ("Primer lugar, concurso de proyectos modulares", "First place, modular project contest"),
+         ("Brazo robótico planar maestro/esclavo. DIVEC Innovación, CUCEI", "Planar master/slave robotic arm. DIVEC Innovación, CUCEI"), ("Nov 2020", "Nov 2020"), None)
 
 
 def page(i):
@@ -120,15 +135,33 @@ def page(i):
         f'<li class="node"{f" id={chr(34)}{id}{chr(34)}" if id else ""}{f" data-to={chr(34)}{to}{chr(34)}" if to else ""}>{name}<small>{small}</small>{extra}</li>')
     stage = lambda name, *nodes: f'<div class="stage"><h3>{name}</h3><ul>{"".join(nodes)}</ul></div>'
     layers = '<div class="layers"><span class="b">Bronze</span><span class="s">Silver</span><span class="g">Gold</span></div>'
-    proj = lambda name, text, tech, links: (
-        f'<article class="proj"><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
+    proj = lambda thumb, name, text, tech, links: (
+        f'<article class="proj"><div class="thumb">{thumb}</div><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
         + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></article>")
+    shot = lambda f, alt: f'<img src="/assets/{f}.webp" width="800" height="500" alt="{alt}">'
+
+    def graph(alt, nodes, edges):
+        """Diagrama pequeño: nodes = {id: (x, y, ancho, texto)}, edges = [(de, a)]."""
+        lines = "".join(
+            f'<path d="M{nodes[a][0] + nodes[a][2]} {nodes[a][1]}C{nodes[a][0] + nodes[a][2] + 22} {nodes[a][1]} {nodes[b][0] - 22} {nodes[b][1]} {nodes[b][0]} {nodes[b][1]}"/>'
+            for a, b in edges)
+        boxes = "".join(f'<rect x="{x}" y="{y - 17}" width="{w}" height="34" rx="6"/><text x="{x + w / 2}" y="{y + 4.5}">{e(n)}</text>'
+                        for x, y, w, n in nodes.values())
+        return f'<svg class="graph" viewBox="0 0 400 250" role="img" aria-label="{alt}">{lines}{boxes}</svg>'
     row = lambda mark, title, org, when, extra="": (
         f'<article class="row"><span class="mark">{mark}</span><div><h3>{title}</h3><p>{org}</p><p class="when">{when}</p>{extra}</div></article>')
     logo = lambda *names: "".join(f'<img src="/assets/logos/{n}.webp" width="168" height="168" alt="">' for n in names)
     jobs = "".join(row(logo(*m), pick(r), pick(o), pick(w), "<ul>" + "".join(f"<li>{pick(b)}</li>" for b in bs) + "</ul>")
                    for w, m, r, o, bs in JOBS)
-    certs = "".join(row(m, pick(n), pick(by), pick(w)) for m, (w, n, by) in zip(("LX", "ODI"), CERTS))
+    paper = lambda img, w, h, name, by, when, url: (
+        f'<article class="paper"><a class="sheet" href="/assets/certs/{img}.webp" aria-label="{t["see"]}: {pick(name)}"><img src="/assets/certs/{img}.webp" width="{w}" height="{h}" alt=""></a>'
+        f'<div><h3>{pick(name)}</h3><p>{pick(by)}</p><p class="when">{pick(when)}</p>'
+        f'<div class="links"><a href="/assets/certs/{img}.webp">{t["see"]}</a>' + (f'<a href="{url}">{t["verify"]}</a>' if url else "") + "</div></div></article>")
+    certs = "".join(paper(*c) for c in CERTS)
+    # Encima de la portada: cada etapa se ilumina cuando le llega el dato
+    pulse = ('<svg viewBox="0 0 1400 349" aria-hidden="true">'
+             + "".join(f'<rect class="p{k}" x="{x}" y="64" width="162" height="149" rx="12"/>' for k, x in enumerate((403.5, 598, 792.5, 987, 1181.5)))
+             + "".join(f'<circle class="d{k}" cx="{x}" cy="138.5" r="6"/>' for k, x in enumerate((566, 760, 955, 1149))) + "</svg>")
     badges = "".join(
         f'<a class="badge" href="https://credentials.databricks.com/{c}"><span class="shield {img}">'
         f'<img src="/assets/{img}.webp" width="360" height="{h}" alt=""></span>'
@@ -136,6 +169,12 @@ def page(i):
         for w, n, c, img, h in BADGES)
     more = "".join(f"<dt>{pick(k)}</dt><dd>{e(v)}</dd>" for k, v in MORE)
     other = '<a href="/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/es/" lang="es" hreflang="es">Español</a>'
+    person = json.dumps({
+        "@context": "https://schema.org", "@type": "Person", "name": "Eliseo Madrid", "jobTitle": "Sr. Data Engineer",
+        "url": SITE, "image": f"{SITE}/assets/eliseo-madrid.webp", "sameAs": [LINKEDIN, GITHUB],
+        "address": {"@type": "PostalAddress", "addressRegion": "Jalisco", "addressCountry": "MX"},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de Guadalajara"},
+        "knowsAbout": ["Azure Data Factory", "Databricks", "PySpark", "dbt", "Apache Airflow", "Power BI", "SQL"]}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -150,8 +189,12 @@ def page(i):
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
-<meta property="og:image" content="{SITE}/assets/eliseo-madrid.webp">
+<meta property="og:image" content="{SITE}/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{SITE}{path}">
+<script type="application/ld+json">{person}</script>
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js"></script>
@@ -161,13 +204,13 @@ def page(i):
 <body>
 <header class="bar"><div class="wrap">
 <a class="home" href="#top">Eliseo Madrid</a>
-<nav aria-label="{t['nav']}"><a href="#projects">{t['n_proj']}</a><a href="#experience">{t['n_exp']}</a><a href="#certs">{t['n_cert']}</a><a href="#skills">{t['n_tools']}</a></nav>
+<nav aria-label="{t['nav']}"><a href="#experience">{t['n_exp']}</a><a href="#projects">{t['n_proj']}</a><a href="#certs">{t['n_cert']}</a><a href="#skills">{t['n_tools']}</a></nav>
 <div class="tools">{other}<button id="theme" type="button" hidden data-dark="{t['dark']}" data-light="{t['light']}"></button></div>
 </div></header>
 <div class="wrap cols" id="top">
 <main>
 <section class="card intro">
-<img class="cover" src="/assets/cover.webp" width="1400" height="349" alt="{t['cover']}">
+<div class="cover"><img src="/assets/cover.webp" width="1400" height="349" alt="{t['cover']}">{pulse}</div>
 <img class="photo" src="/assets/eliseo-madrid.webp" width="400" height="400" alt="{t['photo']}">
 <h1>Eliseo Madrid</h1>
 <p class="headline">{t['headline']}</p>
@@ -175,18 +218,17 @@ def page(i):
 <div class="cta"><a class="btn main" href="/cv/Eliseo_Madrid_CV.pdf" download>{t['cv']}</a><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn" href="{GITHUB}">GitHub</a></div>
 </section>
 <section class="card"><h2>{t['h_about']}</h2><p class="text">{t['lead']} {t['about']}</p></section>
-<section class="card" id="projects"><h2>{t['h_proj']}</h2>
-<div class="feature">
-<img src="/assets/territory-mapping.webp" width="1100" height="880" alt="{t['tm_alt']}">
-{proj('Territory Mapping', t['tm'], 'Python, FastAPI, OpenStreetMap', [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
-</div>
-{proj(t['tk_n'], t['tk'], 'Django, SQL Server, Docker, Nginx', [(t['code'], GITHUB + '/tickets'), (t['live'], 'https://soporte.madridmoreno.com')])}
-{proj(t['cc_n'], t['cc'], 'Python, ReportLab', [(t['code'], GITHUB + '/api-circulo-de-credito')])}
-{proj(t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
-</section>
 <section class="card" id="experience"><h2>{t['h_exp']}</h2>{jobs}</section>
-<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021', f"<p class='text'>{t['award']}</p>")}</section>
-<section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div>{certs}</section>
+<section class="card" id="projects"><h2>{t['h_proj']}</h2>
+<div class="grid">
+{proj(shot('territory-thumb', t['tm_alt']), 'Territory Mapping', t['tm'], 'Python, FastAPI, OpenStreetMap', [(t['code'], GITHUB + '/Territory_Mapping'), (t['code_api'], GITHUB + '/Territory_Mapping_API')])}
+{proj(shot('tickets', t['tk_alt']), t['tk_n'], t['tk'], 'Django, SQL Server, Docker, Nginx', [(t['live'], 'https://soporte.madridmoreno.com'), (t['code'], GITHUB + '/tickets')])}
+{proj(graph(t['cc_alt'], CC_NODES, CC_EDGES), t['cc_n'], t['cc'], 'Python, ReportLab', [(t['code'], GITHUB + '/api-circulo-de-credito')])}
+{proj(graph(t['db_alt'], DBT_NODES, DBT_EDGES), t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
+</div>
+</section>
+<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021')}<div class="papers wide">{paper(*AWARD)}</div></section>
+<section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div><div class="papers">{certs}</div></section>
 <section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>
 {stage(t['st1'], node('REST APIs', t['rest'], to='adf'), node('SQL Server', t['sqls'], to='adf'), node('Oracle', t['oracle'], to='odi'))}
@@ -216,3 +258,8 @@ for i, out in enumerate(("public/es/index.html", "public/index.html")):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(page(i), encoding="utf-8")
     print("ok", out)
+
+public = Path(__file__).parent / "public"
+(public / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+(public / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                    f"<url><loc>{SITE}/</loc></url><url><loc>{SITE}/es/</loc></url></urlset>\n")
