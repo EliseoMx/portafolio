@@ -1,4 +1,4 @@
-"""Genera public/index.html (español) y public/en/index.html (inglés).
+"""Genera public/index.html (inglés, el principal) y public/es/index.html (español).
 
 Para cambiar un texto, edítalo aquí en los dos idiomas y ejecuta: python3 build.py
 """
@@ -114,7 +114,7 @@ CERTS = [
 def page(i):
     pick = lambda v: e(v[i] if isinstance(v, tuple) else v)
     t = {k: e(v[i]) for k, v in T.items()}
-    lang, path = ("es", "/") if i == 0 else ("en", "/en/")
+    lang, path = ("es", "/es/") if i == 0 else ("en", "/")
     node = lambda name, small, id="", to="", extra="": (
         f'<li class="node"{f" id={chr(34)}{id}{chr(34)}" if id else ""}{f" data-to={chr(34)}{to}{chr(34)}" if to else ""}>{name}<small>{small}</small>{extra}</li>')
     stage = lambda name, *nodes: f'<div class="stage"><h3>{name}</h3><ul>{"".join(nodes)}</ul></div>'
@@ -134,7 +134,7 @@ def page(i):
         f'<span><strong>{n}</strong><small>Databricks Academy, {pick(w)}</small><u>{t["verify"]}</u></span></a>'
         for w, n, c, img, h in BADGES)
     more = "".join(f"<dt>{pick(k)}</dt><dd>{e(v)}</dd>" for k, v in MORE)
-    other = '<a href="/en/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/" lang="es" hreflang="es">Español</a>'
+    other = '<a href="/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/es/" lang="es" hreflang="es">Español</a>'
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -143,8 +143,9 @@ def page(i):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="alternate" hreflang="es" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="en" href="{SITE}/">
+<link rel="alternate" hreflang="es" href="{SITE}/es/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
@@ -209,7 +210,7 @@ def page(i):
 """
 
 
-for i, out in enumerate(("public/index.html", "public/en/index.html")):
+for i, out in enumerate(("public/es/index.html", "public/index.html")):
     f = Path(__file__).parent / out
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(page(i), encoding="utf-8")

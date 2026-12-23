@@ -8,7 +8,7 @@ Código de [madridmoreno.com](https://madridmoreno.com): una página estática e
 2. **CV:** guarda el PDF nuevo en `../CV`, con "CV" en el nombre. Se usa el más reciente y se le quita el teléfono.
 3. Ejecuta `./publicar.sh "qué cambió"`: genera las páginas, actualiza el servidor y sube los cambios a GitHub.
 
-`public/index.html` y `public/en/index.html` se generan; no los edites a mano.
+`public/index.html` (inglés) y `public/es/index.html` (español) se generan; no los edites a mano.
 
 ## Créditos
 
