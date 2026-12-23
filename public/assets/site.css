@@ -45,9 +45,11 @@ h1{font-size:1.75rem;font-weight:700}
 .feature img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
 .feature~.proj{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1.25rem}
 /* experiencia, educación y cursos */
-.row{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.9rem}
+.row{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:1rem}
 .row+.row,.badges+.row{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1.25rem}
-.mark{display:grid;place-items:center;width:3rem;height:3rem;border-radius:4px;background:var(--mark);font-weight:700;font-size:.9375rem}
+.mark{display:grid;place-items:center;align-content:start;gap:.5rem;font-weight:700}
+.mark img{display:block;width:3.5rem;height:3.5rem;border-radius:6px;border:1px solid var(--line)}
+#certs .mark{align-content:center;width:3.5rem;height:3.5rem;border-radius:6px;background:var(--mark)}
 .row ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:42rem}.row li+li{margin-top:.3rem}.row .text{margin-top:.5rem}
 /* lateral */
 aside{position:sticky;top:4.75rem}

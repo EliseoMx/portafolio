@@ -14,3 +14,4 @@ Código de [madridmoreno.com](https://madridmoreno.com): una página estática e
 
 - Mapa: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Tipografía: [Archivo](https://github.com/Omnibus-Type/Archivo), licencia SIL OFL 1.1.
+- Los logos e insignias pertenecen a sus respectivas empresas y se muestran solo para identificarlas.

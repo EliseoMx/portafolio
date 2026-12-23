@@ -76,7 +76,7 @@ MORE = [
 ]
 
 JOBS = [
-    (("Ene 2024 – hoy", "Jan 2024 – present"), "EX", "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
+    (("Ene 2024 – hoy", "Jan 2024 – present"), ("experis", "grupo-modelo"), "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
         ("Diseño y optimizo pipelines en Azure Data Factory y Databricks (PySpark), desde Raw hasta Gold, con cargas incrementales y validaciones.",
          "I design and optimize pipelines in Azure Data Factory and Databricks (PySpark), from Raw to Gold, with incremental loads and validation."),
         ("Orquesto los flujos con Apache Airflow: dependencias, reintentos, monitoreo y alertas.",
@@ -85,14 +85,14 @@ JOBS = [
          "I automate tests and deployments with GitHub Actions, and configure Spark clusters for performance and cost."),
         ("Llevo el proceso completo, hasta los data marts y los reportes de Power BI.",
          "I own the process end to end, through to data marts and Power BI reports.")]),
-    (("May 2022 – dic 2023", "May 2022 – Dec 2023"), "C&A", "Data Engineer & Technical Lead", ("C&A México, híbrido", "C&A México, hybrid"), [
+    (("May 2022 – dic 2023", "May 2022 – Dec 2023"), ("cya",), "Data Engineer & Technical Lead", ("C&A México, híbrido", "C&A México, hybrid"), [
         ("Lideré un equipo de especialistas en procesamiento de datos e integración entre sistemas.",
          "I led a team of specialists in data processing and system integration."),
         ("Automaticé procesos ETL con Oracle Data Integrator, Control-M y Python en Linux.",
          "I automated ETL processes with Oracle Data Integrator, Control-M and Python on Linux."),
         ("Implementé flujos ELT con dbt, con modelos incrementales y pruebas, que redujeron el tiempo de proceso.",
          "I implemented ELT workflows in dbt, with incremental models and tests, that reduced processing time.")]),
-    (("Nov 2020 – may 2022", "Nov 2020 – May 2022"), "PG", "Jr. Data Analyst / Jr. Data Engineer", ("Promedica García", "Promedica García"), [
+    (("Nov 2020 – may 2022", "Nov 2020 – May 2022"), ("promedica-garcia",), "Jr. Data Analyst / Jr. Data Engineer", ("Promédica García", "Promédica García"), [
         ("Construí tableros de logística con Power BI, Excel (VBA) y Python.",
          "I built logistics dashboards with Power BI, Excel (VBA) and Python."),
         ("Administré bases de datos SQL Server, con procedimientos almacenados y procesos ETL.",
@@ -123,8 +123,9 @@ def page(i):
         f'<article class="proj"><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
         + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></article>")
     row = lambda mark, title, org, when, extra="": (
-        f'<article class="row"><span class="mark" aria-hidden="true">{mark}</span><div><h3>{title}</h3><p>{org}</p><p class="when">{when}</p>{extra}</div></article>')
-    jobs = "".join(row(e(m), pick(r), pick(o), pick(w), "<ul>" + "".join(f"<li>{pick(b)}</li>" for b in bs) + "</ul>")
+        f'<article class="row"><span class="mark">{mark}</span><div><h3>{title}</h3><p>{org}</p><p class="when">{when}</p>{extra}</div></article>')
+    logo = lambda *names: "".join(f'<img src="/assets/logos/{n}.webp" width="168" height="168" alt="">' for n in names)
+    jobs = "".join(row(logo(*m), pick(r), pick(o), pick(w), "<ul>" + "".join(f"<li>{pick(b)}</li>" for b in bs) + "</ul>")
                    for w, m, r, o, bs in JOBS)
     certs = "".join(row(m, pick(n), pick(by), pick(w)) for m, (w, n, by) in zip(("LX", "ODI"), CERTS))
     badges = "".join(
@@ -182,7 +183,7 @@ def page(i):
 {proj(t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
 </section>
 <section class="card" id="experience"><h2>{t['h_exp']}</h2>{jobs}</section>
-<section class="card"><h2>{t['h_edu']}</h2>{row('UdeG', 'Universidad de Guadalajara', t['degree'], '2016 – 2021', f"<p class='text'>{t['award']}</p>")}</section>
+<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021', f"<p class='text'>{t['award']}</p>")}</section>
 <section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div>{certs}</section>
 <section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>
