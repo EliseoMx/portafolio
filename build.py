@@ -22,6 +22,7 @@ T = {
     "lead": ("Soy Sr. Data Engineer en Jalisco, México, con 7 años de experiencia. Construyo los pipelines que llevan los datos desde su origen hasta el reporte.",
              "I'm a Sr. Data Engineer in Jalisco, Mexico, with 7 years of experience. I build the pipelines that take data from its source to the report."),
     "cv": ("Descargar CV (en inglés)", "Download CV"),
+    "cover": ("Flujo de datos: SQL y APIs, Data Factory, Databricks, Delta Lake y Power BI", "Data flow: SQL and APIs, Data Factory, Databricks, Delta Lake and Power BI"),
     "photo": ("Retrato de Eliseo Madrid", "Portrait of Eliseo Madrid"),
     "headline": ("Sr. Data Engineer | Azure, Databricks, PySpark, dbt y Airflow", "Sr. Data Engineer | Azure, Databricks, PySpark, dbt and Airflow"),
     "place": ("Jalisco, México", "Jalisco, Mexico"),
@@ -166,7 +167,7 @@ def page(i):
 <div class="wrap cols" id="top">
 <main>
 <section class="card intro">
-<svg class="cover" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="200"/><path class="c1" d="M0 40C200 40 240 110 420 110S640 74 800 74"/><path class="c2" d="M0 100C180 100 260 124 420 124S640 100 800 100"/><path class="c3" d="M0 165C200 165 260 138 420 138S640 126 800 126"/></svg>
+<img class="cover" src="/assets/cover.webp" width="1400" height="349" alt="{t['cover']}">
 <img class="photo" src="/assets/eliseo-madrid.webp" width="400" height="400" alt="{t['photo']}">
 <h1>Eliseo Madrid</h1>
 <p class="headline">{t['headline']}</p>
