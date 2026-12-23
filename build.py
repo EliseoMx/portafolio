@@ -2,7 +2,9 @@
 
 Para cambiar un texto, edítalo aquí en los dos idiomas y ejecuta: python3 build.py
 """
+import hashlib
 import json
+import re
 from html import escape as e
 from pathlib import Path
 
@@ -104,13 +106,13 @@ JOBS = [
          "I administered SQL Server databases, with stored procedures and ETL processes.")]),
 ]
 
-# Insignias oficiales: fecha, nombre, número de credencial, imagen y alto de la imagen (ancho 360)
-CC_NODES = {"api": (30, 125, 130, "Credit report API"), "json": (270, 60, 100, "JSON"), "xml": (270, 125, 100, "XML"), "pdf": (270, 190, 100, "PDF")}
+CC_NODES = {"api": (30, 125, 100, "API"), "json": (260, 50, 110, "JSON"), "xml": (260, 125, 110, "XML"), "pdf": (260, 200, 110, "PDF")}
 CC_EDGES = [("api", "json"), ("api", "xml"), ("api", "pdf")]
-DBT_NODES = {"rc": (14, 85, 92, "raw.clientes"), "rp": (14, 165, 92, "raw.pedidos"), "sc": (154, 85, 92, "stg_clientes"),
-             "sp": (154, 165, 92, "stg_pedidos"), "dim": (294, 85, 92, "dim_clientes"), "fct": (294, 165, 92, "fct_pedidos")}
+DBT_NODES = {"rc": (22, 80, 84, "raw"), "rp": (22, 170, 84, "raw"), "sc": (158, 80, 84, "stg"),
+             "sp": (158, 170, 84, "stg"), "dim": (294, 80, 84, "dim"), "fct": (294, 170, 84, "fct")}
 DBT_EDGES = [("rc", "sc"), ("rp", "sp"), ("sc", "dim"), ("sp", "dim"), ("sp", "fct")]
 
+# Insignias oficiales: fecha, nombre, número de credencial, imagen y alto de la imagen (ancho 360)
 BADGES = [
     (("Dic 2026", "Dec 2026"), "Generative AI Fundamentals", "202951998", "badge-generative-ai", 403),
     (("Nov 2026", "Nov 2026"), "Databricks Fundamentals", "170812104", "badge-databricks-fundamentals", 404),
@@ -127,6 +129,13 @@ AWARD = ("brazo-robotico", 960, 720, ("Primer lugar, concurso de proyectos modul
          ("Brazo robótico planar maestro/esclavo. DIVEC Innovación, CUCEI", "Planar master/slave robotic arm. DIVEC Innovación, CUCEI"), ("Nov 2020", "Nov 2020"), None)
 
 
+def versioned(html):
+    """Agrega ?v=<huella> a cada archivo: si cambia, el navegador lo vuelve a pedir en vez de usar el guardado."""
+    root = Path(__file__).parent / "public"
+    mark = lambda m: f"{m[0]}?v={hashlib.sha256((root / m[0][1:]).read_bytes()).hexdigest()[:8]}"
+    return re.sub(r"/(?:assets|cv)/[\w./-]+\.(?:css|js|webp|jpg|svg|pdf)", mark, html)
+
+
 def page(i):
     pick = lambda v: e(v[i] if isinstance(v, tuple) else v)
     t = {k: e(v[i]) for k, v in T.items()}
@@ -136,8 +145,8 @@ def page(i):
     stage = lambda name, *nodes: f'<div class="stage"><h3>{name}</h3><ul>{"".join(nodes)}</ul></div>'
     layers = '<div class="layers"><span class="b">Bronze</span><span class="s">Silver</span><span class="g">Gold</span></div>'
     proj = lambda thumb, name, text, tech, links: (
-        f'<article class="proj"><div class="thumb">{thumb}</div><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
-        + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></article>")
+        f'<article class="proj"><div class="thumb">{thumb}</div><div><h3>{name}</h3><p>{text}</p><p class="tech">{tech}</p><div class="links">'
+        + "".join(f'<a href="{u}" aria-label="{l}: {name}">{l}</a>' for l, u in links) + "</div></div></article>")
     shot = lambda f, alt: f'<img src="/assets/{f}.webp" width="800" height="500" alt="{alt}">'
 
     def graph(alt, nodes, edges):
@@ -145,7 +154,7 @@ def page(i):
         lines = "".join(
             f'<path d="M{nodes[a][0] + nodes[a][2]} {nodes[a][1]}C{nodes[a][0] + nodes[a][2] + 22} {nodes[a][1]} {nodes[b][0] - 22} {nodes[b][1]} {nodes[b][0]} {nodes[b][1]}"/>'
             for a, b in edges)
-        boxes = "".join(f'<rect x="{x}" y="{y - 17}" width="{w}" height="34" rx="6"/><text x="{x + w / 2}" y="{y + 4.5}">{e(n)}</text>'
+        boxes = "".join(f'<rect x="{x}" y="{y - 25}" width="{w}" height="50" rx="9"/><text x="{x + w / 2}" y="{y + 8.5}">{e(n)}</text>'
                         for x, y, w, n in nodes.values())
         return f'<svg class="graph" viewBox="0 0 400 250" role="img" aria-label="{alt}">{lines}{boxes}</svg>'
     row = lambda mark, title, org, when, extra="": (
@@ -227,7 +236,7 @@ def page(i):
 {proj(graph(t['db_alt'], DBT_NODES, DBT_EDGES), t['db_n'], t['db'], 'dbt, DuckDB, SQL', [(t['code'], GITHUB + '/dbt_practica')])}
 </div>
 </section>
-<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021')}<div class="papers wide">{paper(*AWARD)}</div></section>
+<section class="card"><h2>{t['h_edu']}</h2>{row(logo('udg'), 'Universidad de Guadalajara', t['degree'], '2016 – 2021')}<div class="papers">{paper(*AWARD)}</div></section>
 <section class="card" id="certs"><h2>{t['h_cert']}</h2><div class="badges">{badges}</div><div class="papers">{certs}</div></section>
 <section class="card" id="skills"><h2>{t['h_tools']}</h2><p class="when">{t['s_tools']}</p>
 <div class="flow"><svg aria-hidden="true"></svg>
@@ -256,7 +265,7 @@ def page(i):
 for i, out in enumerate(("public/es/index.html", "public/index.html")):
     f = Path(__file__).parent / out
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(page(i), encoding="utf-8")
+    f.write_text(versioned(page(i)), encoding="utf-8")
     print("ok", out)
 
 public = Path(__file__).parent / "public"
