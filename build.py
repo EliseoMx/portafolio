@@ -76,7 +76,7 @@ MORE = [
 ]
 
 JOBS = [
-    (("Ene 2024 – hoy", "Jan 2024 – present"), ("experis", "grupo-modelo"), "Sr. Data Engineer", ("Experis IT / Grupo Modelo, remoto", "Experis IT / Grupo Modelo, remote"), [
+    (("Ene 2024 – hoy", "Jan 2024 – present"), ("grupo-modelo",), "Sr. Data Engineer", ("Grupo Modelo, remoto", "Grupo Modelo, remote"), [
         ("Diseño y optimizo pipelines en Azure Data Factory y Databricks (PySpark), desde Raw hasta Gold, con cargas incrementales y validaciones.",
          "I design and optimize pipelines in Azure Data Factory and Databricks (PySpark), from Raw to Gold, with incremental loads and validation."),
         ("Orquesto los flujos con Apache Airflow: dependencias, reintentos, monitoreo y alertas.",
