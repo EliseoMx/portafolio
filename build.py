@@ -38,7 +38,8 @@ T = {
               "I focus on automating processes, ensuring data quality and making better use of IT resources. I've also led teams."),
     "h_edu": ("Educación", "Education"),
     "degree": ("Ingeniería Robótica", "B.S. in Robotics Engineering"),
-    "ced": ("Cédula profesional", "Professional license (Mexico)"), "ced_v": ("Verificar en la SEP", "Verify with SEP"),
+    "ced": ("Cédula profesional", "Professional license (Mexico)"), "ced_v": ("Buscar en la SEP", "Look it up at SEP"),
+    "copy": ("Copiar número", "Copy number"), "copied": ("Copiado", "Copied"),
     "docker": ("Todo corre en Docker", "Everything runs in Docker"), "see": ("Ver diploma", "View certificate"),
     "h_lang": ("Idiomas", "Languages"),
     "es": ("Español", "Spanish"), "es_l": ("Nativo", "Native"),
@@ -199,7 +200,9 @@ def page(i):
         f'<img src="/assets/{img}.webp" width="360" height="{h}" alt=""></span>'
         f'<span><strong>{n}</strong><small>Databricks Academy, {pick(w)}</small><u>{t["verify"]}</u></span></a>'
         for w, n, c, img, h in BADGES)
-    cedula = f'<div class="links"><a href="{SEP}">{t["ced"]} {e(CEDULA)}: {t["ced_v"]}</a></div>' if CEDULA else ""
+    cedula = (
+        f'<p>{t["ced"]}: <strong id="license">{e(CEDULA)}</strong></p><div class="links"><button id="copy" type="button" hidden data-done="{t["copied"]}" aria-live="polite">{t["copy"]}</button>'
+        f'<a href="{SEP}" target="_blank" rel="noopener">{t["ced_v"]}</a></div>') if CEDULA else ""
     more = "".join(f"<dt>{pick(k)}</dt><dd>{tools(v)}</dd>" for k, v in MORE)
     other = '<a href="/" lang="en" hreflang="en">English</a>' if i == 0 else '<a href="/es/" lang="es" hreflang="es">Español</a>'
     person = json.dumps({

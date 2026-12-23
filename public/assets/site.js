@@ -12,6 +12,18 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
   label();
 
+  // Copiar el número de cédula
+  const copy = document.getElementById('copy');
+  if (copy && navigator.clipboard) {
+    const text = copy.textContent;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('license').textContent); } catch { return; }
+      copy.textContent = copy.dataset.done;
+      setTimeout(() => { copy.textContent = text; }, 2000);
+    });
+  }
+
   // Líneas entre herramientas: cada nodo declara a cuáles alimenta en data-to
   const flow = document.querySelector('.flow'), svg = flow.querySelector('svg'), edges = [];
   flow.querySelectorAll('[data-to]').forEach(a => a.dataset.to.split(' ').forEach(id => {
