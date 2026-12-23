@@ -14,7 +14,7 @@ EMAIL = "mxme980127@outlook.es"
 LINKEDIN = "https://www.linkedin.com/in/mxme980127/"
 
 # Número de cédula profesional. Vacío = no se muestra. La SEP no da una liga por persona: se busca por número.
-CEDULA = ""
+CEDULA = "13890212"
 SEP = "https://cedulaprofesional.sep.gob.mx/"
 
 # Cada texto es (español, inglés)
@@ -37,7 +37,7 @@ T = {
     "about": ("Me enfoco en automatizar procesos, cuidar la calidad de los datos y aprovechar mejor los recursos de TI. También he liderado equipos.",
               "I focus on automating processes, ensuring data quality and making better use of IT resources. I've also led teams."),
     "h_edu": ("Educación", "Education"),
-    "degree": ("Ingeniería en Robótica", "B.S. in Robotics Engineering"),
+    "degree": ("Ingeniería Robótica", "B.S. in Robotics Engineering"),
     "ced": ("Cédula profesional", "Professional license (Mexico)"), "ced_v": ("Verificar en la SEP", "Verify with SEP"),
     "docker": ("Todo corre en Docker", "Everything runs in Docker"), "see": ("Ver diploma", "View certificate"),
     "h_lang": ("Idiomas", "Languages"),
